@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navLinks, siteConfig } from "@/config/site";
@@ -18,12 +18,9 @@ export function SiteHeader() {
           className="flex items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/logos/growbee.svg"
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10"
+          <BrandLogo
+            {...siteConfig.brandLogo}
+            className="h-10 w-auto max-w-[2.75rem] object-contain"
             priority
           />
           <span className="font-display text-lg font-semibold tracking-tight text-stone-900">

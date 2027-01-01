@@ -1,13 +1,15 @@
 # Logo assets
 
-Replace placeholder SVGs with optimized JPG/PNG exports when available:
+Each brand has optimized raster logos (max width 512px, aspect ratio preserved):
 
-| File | Source (assignment) |
-|------|---------------------|
-| `growbee.*` | Growbee brand logo |
-| `rayudu.*` | Rayudu Gari Military Hotel |
-| `zeeshan.*` | Zeeshan Rajahmundry |
-| `fisherman-catch.*` | Fisherman Catch |
-| `andhra-military.*` | Andhra Military Hotel |
+- `{name}.avif` — preferred in supporting browsers
+- `{name}.webp`
+- `{name}.jpg` — fallback
 
-Update paths in `src/config/site.ts` after dropping files in this folder.
+Rendered via `BrandLogo` (`<picture>`). Sources of truth for paths and dimensions: `src/config/site.ts`.
+
+Regenerate from Project store JPGs:
+
+```bash
+node scripts/optimize-logos.mjs
+```

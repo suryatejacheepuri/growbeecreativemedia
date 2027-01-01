@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { notFound } from "next/navigation";
 import { clients, getClient } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
@@ -72,12 +72,9 @@ export default async function CaseStudyPage({ params }: Props) {
               View on Instagram →
             </a>
           </div>
-          <Image
-            src={client.logo}
-            alt=""
-            width={160}
-            height={160}
-            className="h-32 w-32 object-contain lg:h-40 lg:w-40"
+          <BrandLogo
+            {...client.logo}
+            className="h-32 w-auto max-w-[10rem] object-contain lg:h-40 lg:max-w-[12rem]"
             priority
           />
         </div>

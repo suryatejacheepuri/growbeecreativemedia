@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { clients, services, siteConfig } from "@/config/site";
 import { MotionBox } from "@/components/motion/MotionBox";
 
@@ -59,12 +59,9 @@ export function HomeSections() {
           <MotionBox delay={0.1} className="relative">
             <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-xl shadow-stone-900/5">
               <div className="flex items-center gap-4">
-                <Image
-                  src="/logos/growbee.svg"
-                  alt=""
-                  width={56}
-                  height={56}
-                  className="h-14 w-14"
+                <BrandLogo
+                  {...siteConfig.brandLogo}
+                  className="h-14 w-auto max-w-[3.5rem] object-contain"
                   priority
                 />
                 <div>
@@ -125,12 +122,9 @@ export function HomeSections() {
                   href={`/portfolio/${client.slug}`}
                   className="group flex flex-col items-center gap-2 rounded-xl p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700"
                 >
-                  <Image
-                    src={client.logo}
-                    alt=""
-                    width={72}
-                    height={72}
-                    className="h-16 w-16 object-contain opacity-80 transition group-hover:opacity-100"
+                  <BrandLogo
+                    {...client.logo}
+                    className="h-16 w-auto max-w-[4.5rem] object-contain opacity-80 transition group-hover:opacity-100"
                   />
                   <span className="max-w-[9rem] text-center text-xs font-medium text-stone-600 group-hover:text-stone-900">
                     {client.name}
@@ -204,12 +198,9 @@ export function HomeSections() {
                   }}
                 >
                   <div className="p-6">
-                    <Image
-                      src={client.logo}
-                      alt=""
-                      width={64}
-                      height={64}
-                      className="h-14 w-14 object-contain"
+                    <BrandLogo
+                      {...client.logo}
+                      className="h-14 w-auto max-w-[3.5rem] object-contain"
                     />
                     <h3
                       className="font-display mt-4 text-xl font-semibold"

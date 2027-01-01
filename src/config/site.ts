@@ -1,3 +1,10 @@
+export type LogoAsset = {
+  /** Public path without extension (serves .avif, .webp, .jpg) */
+  base: string;
+  width: number;
+  height: number;
+};
+
 export const siteConfig = {
   name: "Growbee Creative Media",
   shortName: "Growbee",
@@ -6,6 +13,11 @@ export const siteConfig = {
     "Growbee Creative Media partners with hospitality and lifestyle brands on social storytelling, content production, and visual identity across Instagram and beyond.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://growbeecreativemedia.com",
   locale: "en_IN",
+  brandLogo: {
+    base: "/logos/growbee",
+    width: 512,
+    height: 389,
+  } satisfies LogoAsset,
   contacts: {
     phone: "+917396933746",
     phoneDisplay: "+91 73969 33746",
@@ -26,7 +38,7 @@ export type PortfolioClient = {
   name: string;
   category: string;
   instagram: string;
-  logo: string;
+  logo: LogoAsset;
   featured: boolean;
   relationshipNote?: string;
   theme: {
@@ -45,7 +57,7 @@ export const clients: PortfolioClient[] = [
     name: "Rayudu Gari Military Hotel",
     category: "Military hotel · Andhra cuisine",
     instagram: "https://www.instagram.com/rayudugari_militaryhotel/",
-    logo: "/logos/rayudu.svg",
+    logo: { base: "/logos/rayudu-gari-military-hotel", width: 512, height: 386 },
     featured: true,
     theme: {
       background: "#1c1a14",
@@ -66,7 +78,7 @@ export const clients: PortfolioClient[] = [
     name: "Zeeshan Rajahmundry",
     category: "Lifestyle · Rajahmundry",
     instagram: "https://www.instagram.com/zeeshan.rajahmundry/",
-    logo: "/logos/zeeshan.svg",
+    logo: { base: "/logos/zeeshan-rajahmundry", width: 512, height: 407 },
     featured: true,
     theme: {
       background: "#0f1419",
@@ -87,7 +99,7 @@ export const clients: PortfolioClient[] = [
     name: "Fisherman Catch",
     category: "Seafood · Coastal dining",
     instagram: "https://www.instagram.com/fishermencatchofficial/",
-    logo: "/logos/fisherman-catch.svg",
+    logo: { base: "/logos/fisherman-catch", width: 512, height: 388 },
     featured: true,
     theme: {
       background: "#061018",
@@ -108,7 +120,7 @@ export const clients: PortfolioClient[] = [
     name: "Andhra Military Hotel",
     category: "Military hotel · Regional",
     instagram: "https://www.instagram.com/andhramilitaryhotel1/",
-    logo: "/logos/andhra-military.svg",
+    logo: { base: "/logos/andhra-military-hotel", width: 512, height: 398 },
     featured: false,
     relationshipNote:
       "Portfolio entry reflects confirmed Growbee collaboration only; we do not publish performance claims or testimonials unless supplied by the client.",

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Growbee">
-  <rect width="120" height="120" rx="28" fill="#1c1917"/>
-  <path fill="#fbbf24" d="M60 28c-6 14-22 18-22 36 0 14 10 26 22 26s22-12 22-26c0-18-16-22-22-36z"/>
-  <ellipse cx="60" cy="58" rx="18" ry="14" fill="#fcd34d"/>
-  <path fill="#1c1917" d="M48 54c2-2 6-3 8-1M72 54c-2-2-6-3-8-1"/>
-  <path stroke="#1c1917" stroke-width="3" fill="none" d="M42 48c-8-4-12 2-8 8M78 48c8-4 12 2 8 8"/>
-</svg>

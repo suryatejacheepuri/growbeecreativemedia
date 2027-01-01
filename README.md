@@ -39,4 +39,4 @@ npm start
 
 ## Logo assets
 
-Placeholder SVGs are in `public/logos/`. Replace with supplied JPGs (optimized, proportions preserved) and update paths in `src/config/site.ts` if filenames change.
+Optimized AVIF/WebP/JPG sets live in `public/logos/`. Regenerate with `node scripts/optimize-logos.mjs` (reads from Project store `media/logos/`). Paths and dimensions are in `src/config/site.ts`.

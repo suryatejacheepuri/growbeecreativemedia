@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { clients } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -41,12 +41,9 @@ export default function PortfolioIndexPage() {
                   color: client.theme.foreground,
                 }}
               >
-                <Image
-                  src={client.logo}
-                  alt=""
-                  width={80}
-                  height={80}
-                  className="h-16 w-16 object-contain"
+                <BrandLogo
+                  {...client.logo}
+                  className="h-16 w-auto max-w-[5rem] object-contain"
                 />
                 <h2 className="font-display mt-6 text-2xl font-semibold">
                   {client.name}

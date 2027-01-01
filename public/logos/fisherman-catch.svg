@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Fisherman Catch">
-  <rect width="120" height="120" rx="20" fill="#061018"/>
-  <path fill="#2ec4b6" d="M30 75c20-30 40-30 60 0-15 8-45 8-60 0z"/>
-  <path fill="#dff4ff" d="M45 55c8-12 22-12 30 0-6 4-24 4-30 0z"/>
-  <text x="60" y="98" text-anchor="middle" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="7" font-weight="700">FISHERMAN CATCH</text>
-</svg>
