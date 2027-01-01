@@ -32,16 +32,18 @@ export default function ServicesPage() {
 
       <ul className="mt-12 space-y-8">
         {services.map((service, i) => (
-          <MotionBox key={service.slug} delay={i * 0.02}>
-            <li
-              id={service.slug}
-              className="scroll-mt-28 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
-            >
+          <MotionBox
+            key={service.slug}
+            as="li"
+            delay={i * 0.02}
+            id={service.slug}
+            className="scroll-mt-28 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
+          >
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h2 className="font-display text-2xl font-semibold">
                   {service.title}
                 </h2>
-                <span className="text-xs font-semibold uppercase tracking-widest text-stone-400">
+                <span className="text-xs font-semibold uppercase tracking-widest text-stone-600">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -57,7 +59,6 @@ export default function ServicesPage() {
                   <li key={d}>{d}</li>
                 ))}
               </ul>
-            </li>
           </MotionBox>
         ))}
       </ul>

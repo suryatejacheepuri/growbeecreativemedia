@@ -14,7 +14,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-stone-500">
+          <p className="text-xs font-semibold uppercase tracking-widest text-stone-400">
             Explore
           </p>
           <ul className="mt-4 space-y-2 text-sm">
@@ -31,7 +31,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-stone-500">
+          <p className="text-xs font-semibold uppercase tracking-widest text-stone-400">
             Contact
           </p>
           <ul className="mt-4 space-y-2 text-sm">
@@ -74,7 +74,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-stone-800 py-6 text-center text-xs text-stone-500">
+      <div className="border-t border-stone-800 py-6 text-center text-xs text-stone-400">
         © {siteConfig.name}. All rights reserved.
       </div>
     </footer>

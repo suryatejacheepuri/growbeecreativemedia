@@ -155,15 +155,18 @@ export function HomeSections() {
         </div>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
-            <MotionBox key={service.slug} delay={i * 0.03}>
-              <li className="h-full rounded-2xl border border-stone-200 bg-card p-5 shadow-sm transition hover:border-amber-200 hover:shadow-md">
-                <h3 className="font-display text-lg font-semibold">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                  {service.short}
-                </p>
-              </li>
+            <MotionBox
+              key={service.slug}
+              as="li"
+              delay={i * 0.03}
+              className="h-full rounded-2xl border border-stone-200 bg-card p-5 shadow-sm transition hover:border-amber-200 hover:shadow-md"
+            >
+              <h3 className="font-display text-lg font-semibold">
+                {service.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                {service.short}
+              </p>
             </MotionBox>
           ))}
         </ul>
@@ -263,7 +266,7 @@ export function HomeSections() {
             <ol className="mt-4 space-y-6">
               {processSteps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
-                  <span className="font-display text-2xl font-bold text-amber-600/80">
+                  <span className="font-display text-2xl font-bold text-amber-800">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>

@@ -3,6 +3,8 @@ import type { LogoAsset } from "@/config/site";
 type BrandLogoProps = LogoAsset & {
   className?: string;
   priority?: boolean;
+  /** Decorative when omitted; set for standalone logo marks */
+  alt?: string;
 };
 
 export function BrandLogo({
@@ -11,6 +13,7 @@ export function BrandLogo({
   height,
   className,
   priority,
+  alt = "",
 }: BrandLogoProps) {
   return (
     <picture>
@@ -18,7 +21,7 @@ export function BrandLogo({
       <source srcSet={`${base}.webp`} type="image/webp" />
       <img
         src={`${base}.jpg`}
-        alt=""
+        alt={alt}
         width={width}
         height={height}
         className={className}

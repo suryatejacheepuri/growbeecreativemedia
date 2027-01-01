@@ -7,21 +7,38 @@ type MotionBoxProps = {
   children: ReactNode;
   delay?: number;
   className?: string;
+  as?: "div" | "li";
+  id?: string;
 };
 
 export function MotionBox({
   children,
   delay = 0,
   className,
+  as = "div",
+  id,
 }: MotionBoxProps) {
   const reduce = useReducedMotion();
+  const Component = as === "li" ? motion.li : motion.div;
 
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    if (as === "li") {
+      return (
+        <li id={id} className={className}>
+          {children}
+        </li>
+      );
+    }
+    return (
+      <div id={id} className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (
-    <motion.div
+    <Component
+      id={id}
       className={className}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -33,6 +50,6 @@ export function MotionBox({
       }}
     >
       {children}
-    </motion.div>
+    </Component>
   );
 }
