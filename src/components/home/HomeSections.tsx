@@ -28,21 +28,6 @@ const processSteps = [
   },
 ];
 
-function gridCells(client: (typeof clients)[number]) {
-  const { theme } = client;
-  return [
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-  ];
-}
-
 export function HomeSections() {
   return (
     <>
@@ -197,9 +182,11 @@ export function HomeSections() {
                   />
                   <div className="relative p-5 pb-6">
                     <FeedGridMock
-                      cells={gridCells(client)}
                       instagramUrl={client.instagram}
+                      handle={client.instagramHandle}
+                      theme={client.theme}
                       showCta={false}
+                      linkCells={false}
                       className="mb-5 scale-[0.98] transition group-hover:scale-100"
                     />
                     <BrandLogo

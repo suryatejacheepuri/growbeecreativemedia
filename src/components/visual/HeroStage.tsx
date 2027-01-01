@@ -3,21 +3,7 @@ import { clients, siteConfig } from "@/config/site";
 import { FeedGridMock } from "@/components/visual/FeedGridMock";
 
 const showcase = clients.filter((c) => c.featured).slice(0, 3);
-
-function cellsFor(client: (typeof clients)[number]): string[] {
-  const { theme } = client;
-  return [
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-  ];
-}
+const { studioFeedPreview } = siteConfig;
 
 export function HeroStage() {
   return (
@@ -29,10 +15,13 @@ export function HeroStage() {
           style={{ ["--i" as string]: i }}
         >
           <FeedGridMock
-            cells={cellsFor(client)}
             instagramUrl={client.instagram}
-            label={client.name}
+            handle={client.instagramHandle}
+            theme={client.theme}
+            label="View on Instagram"
             className="hero-stage__feed"
+            showCta={false}
+            linkCells={false}
           />
           <div className="hero-stage__logo">
             <BrandLogo
@@ -43,9 +32,18 @@ export function HeroStage() {
         </div>
       ))}
       <div className="hero-stage__badge">
+        <FeedGridMock
+          instagramUrl={studioFeedPreview.instagram}
+          handle={studioFeedPreview.instagramHandle}
+          theme={studioFeedPreview.theme}
+          label="View on Instagram"
+          className="hero-stage__studio-feed"
+          showCta={false}
+          linkCells={false}
+        />
         <BrandLogo
           {...siteConfig.brandLogo}
-          className="h-12 w-auto max-w-[3rem] object-contain"
+          className="hero-stage__badge-logo h-10 w-auto max-w-[2.5rem] object-contain"
         />
       </div>
     </div>

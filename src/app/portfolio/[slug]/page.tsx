@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
+import { InstagramPostEmbeds } from "@/components/visual/InstagramPostEmbeds";
+import { InstagramProfileLinkCard } from "@/components/visual/InstagramProfileLinkCard";
 import { FeedGridMock } from "@/components/visual/FeedGridMock";
 import { notFound } from "next/navigation";
 import { clients, getClient } from "@/config/site";
@@ -24,21 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: client.summary,
     path: `/portfolio/${client.slug}`,
   });
-}
-
-function gridCells(client: NonNullable<ReturnType<typeof getClient>>) {
-  const { theme } = client;
-  return [
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-  ];
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -88,9 +75,10 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
           <div className="flex flex-col items-center gap-6 lg:items-end">
             <FeedGridMock
-              cells={gridCells(client)}
               instagramUrl={client.instagram}
-              label="See live posts"
+              handle={client.instagramHandle}
+              theme={client.theme}
+              label="View on Instagram"
               className="w-full max-w-xs"
             />
             <BrandLogo
@@ -144,6 +132,40 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           </div>
         </div>
+
+        <section className="mt-16" aria-labelledby="instagram-feed-heading">
+          <h2
+            id="instagram-feed-heading"
+            className="font-display text-2xl font-semibold text-stone-900"
+          >
+            On Instagram
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-600">
+            Live posts and metrics stay on each partner&apos;s public profile—we
+            link out instead of inventing content or engagement numbers.
+          </p>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+            <InstagramProfileLinkCard
+              name={client.name}
+              instagramUrl={client.instagram}
+              handle={client.instagramHandle}
+              accent={theme.accent}
+            />
+            <FeedGridMock
+              instagramUrl={client.instagram}
+              handle={client.instagramHandle}
+              theme={client.theme}
+              label="View on Instagram"
+            />
+          </div>
+          <div className="mt-10">
+            <InstagramPostEmbeds
+              postUrls={client.instagramPostEmbeds ?? []}
+              profileUrl={client.instagram}
+              handleLabel={`@${client.instagramHandle}`}
+            />
+          </div>
+        </section>
 
         <div className="mt-16 flex flex-wrap gap-4">
           <Link href="/contact" className="btn-primary shadow-none">
@@ -204,7 +226,7 @@ function artDirectionCopy(slug: string): string {
     case "rayudu-gari-military-hotel":
       return "Olive shadows, copper highlights, and tight crops on steel platters—visual language that feels grounded and generous.";
     case "zeeshan-rajahmundry":
-      return "Cool urban contrast, crisp edges, and negative space so portraits and city frames breathe on the grid.";
+      return "Cool plates on deep backdrops, crisp edges, and negative space so food heroes and local texture read clearly on the grid.";
     case "fisherman-catch":
       return "Deep navy bases, teal glints, and specular highlights on ice and shellfish—freshness without stock-photo gloss.";
     case "andhra-military-hotel":

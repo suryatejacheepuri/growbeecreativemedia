@@ -24,6 +24,18 @@ export const siteConfig = {
     whatsapp: "https://wa.me/917396933746",
     email: "growbeecreativemedias@gmail.com",
     instagram: "https://www.instagram.com/growbee_creativemedia/",
+    instagramHandle: "growbee_creativemedia",
+  },
+  /** Growbee studio feed preview (not a portfolio case study) */
+  studioFeedPreview: {
+    name: "Growbee Creative Media",
+    instagram: "https://www.instagram.com/growbee_creativemedia/",
+    instagramHandle: "growbee_creativemedia",
+    theme: {
+      background: "#1c1917",
+      foreground: "#faf8f4",
+      accent: "#f59e0b",
+    },
   },
 } as const;
 
@@ -38,9 +50,13 @@ export type PortfolioClient = {
   name: string;
   category: string;
   instagram: string;
+  /** Public Instagram username (no @) */
+  instagramHandle: string;
   logo: LogoAsset;
   featured: boolean;
   relationshipNote?: string;
+  /** Official post permalinks for lazy embeds — omit or leave empty unless verified */
+  instagramPostEmbeds?: readonly string[];
   theme: {
     background: string;
     foreground: string;
@@ -57,6 +73,7 @@ export const clients: PortfolioClient[] = [
     name: "Rayudu Gari Military Hotel",
     category: "Military hotel · Andhra cuisine",
     instagram: "https://www.instagram.com/rayudugari_militaryhotel/",
+    instagramHandle: "rayudugari_militaryhotel",
     logo: { base: "/logos/rayudu-gari-military-hotel", width: 512, height: 386 },
     featured: true,
     theme: {
@@ -75,9 +92,10 @@ export const clients: PortfolioClient[] = [
   },
   {
     slug: "zeeshan-rajahmundry",
-    name: "Zeeshan Rajahmundry",
-    category: "Lifestyle · Rajahmundry",
-    instagram: "https://www.instagram.com/zeeshan.rajahmundry/",
+    name: "Zeeshan Foods",
+    category: "Food · Rajahmundry",
+    instagram: "https://www.instagram.com/zeeshanfoods/",
+    instagramHandle: "zeeshanfoods",
     logo: { base: "/logos/zeeshan-rajahmundry", width: 512, height: 407 },
     featured: true,
     theme: {
@@ -87,11 +105,11 @@ export const clients: PortfolioClient[] = [
       fontDisplay: "var(--font-syne)",
     },
     summary:
-      "Clean, city-paced content for a Rajahmundry presence—polished frames without losing local texture.",
+      "Warm, appetite-led Instagram for Zeeshan Foods—plated heroes and Rajahmundry flavor with a clean, trustworthy grid.",
     focus: [
-      "Portrait and lifestyle sequencing",
+      "Food-forward photography and plating rhythm",
       "Consistent color grade across posts",
-      "Story-first formats for timely updates",
+      "Story-first formats for offers and timings",
     ],
   },
   {
@@ -99,6 +117,7 @@ export const clients: PortfolioClient[] = [
     name: "Fisherman Catch",
     category: "Seafood · Coastal dining",
     instagram: "https://www.instagram.com/fishermencatchofficial/",
+    instagramHandle: "fishermencatchofficial",
     logo: { base: "/logos/fisherman-catch", width: 512, height: 388 },
     featured: true,
     theme: {
@@ -120,6 +139,7 @@ export const clients: PortfolioClient[] = [
     name: "Andhra Military Hotel",
     category: "Military hotel · Regional",
     instagram: "https://www.instagram.com/andhramilitaryhotel1/",
+    instagramHandle: "andhramilitaryhotel1",
     logo: { base: "/logos/andhra-military-hotel", width: 512, height: 398 },
     featured: false,
     relationshipNote:

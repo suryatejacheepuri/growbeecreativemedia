@@ -13,21 +13,6 @@ export const metadata: Metadata = buildMetadata({
   path: "/portfolio",
 });
 
-function gridCells(client: (typeof clients)[number]) {
-  const { theme } = client;
-  return [
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-    theme.accent,
-    theme.background,
-    theme.foreground,
-  ];
-}
-
 export default function PortfolioIndexPage() {
   return (
     <>
@@ -53,9 +38,11 @@ export default function PortfolioIndexPage() {
               >
                 <CardGlow color={client.theme.accent} />
                 <FeedGridMock
-                  cells={gridCells(client)}
                   instagramUrl={client.instagram}
+                  handle={client.instagramHandle}
+                  theme={client.theme}
                   showCta={false}
+                  linkCells={false}
                   className="mb-6"
                 />
                 <BrandLogo

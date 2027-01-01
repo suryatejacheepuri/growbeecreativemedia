@@ -196,7 +196,130 @@
 }
 
 .feed-mock__cell {
+  position: relative;
+  display: flex;
   aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.feed-mock__cell-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 70%
+  );
+  opacity: 0.85;
+}
+
+.feed-mock__cell--hub {
+  gap: 0.2rem;
+  padding: 0.25rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.feed-mock__cell-link {
+  display: block;
+  border-radius: 2px;
+  transition: outline 0.15s ease;
+}
+
+.feed-mock__cell-link:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.feed-mock__cell-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  opacity: 0.95;
+}
+
+.feed-mock__cell-label {
+  font-size: 0.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.instagram-profile-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  border: 1px solid #e7e5e4;
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 12px 40px rgba(28, 25, 23, 0.06);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.instagram-profile-card:hover {
+  border-color: #fbbf24;
+  box-shadow: 0 16px 48px rgba(28, 25, 23, 0.1);
+}
+
+.instagram-profile-card__body {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.instagram-profile-card__eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #78716c;
+}
+
+.instagram-profile-card__name {
+  font-family: var(--font-syne), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.instagram-profile-card__handle {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: #57534e;
+}
+
+.instagram-profile-card__action {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #b45309;
+}
+
+.instagram-embeds__list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .instagram-embeds__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.instagram-embeds__item {
+  min-width: 0;
 }
 
 .feed-mock__cta {
@@ -302,13 +425,35 @@
 
 .hero-stage__badge {
   position: absolute;
-  left: 38%;
-  bottom: 6%;
+  left: 28%;
+  bottom: 2%;
   z-index: 4;
-  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 38%;
+  max-width: 9.5rem;
+  padding: 0.5rem;
   border-radius: 1rem;
   background: rgba(250, 248, 244, 0.95);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.hero-stage__studio-feed {
+  width: 100%;
+}
+
+.hero-stage__studio-feed .feed-mock__bezel {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.hero-stage__studio-feed .feed-mock__cell-label {
+  font-size: 0.38rem;
+}
+
+.hero-stage__badge-logo {
+  margin-top: 0.15rem;
 }
 
 @keyframes hero-float {
