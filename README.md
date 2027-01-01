@@ -37,6 +37,16 @@ npm run build
 npm start
 ```
 
+## Azure Static Web Apps
+
+The GitHub workflow runs `npm ci && npm run build` (Next.js hybrid). **Merge the site to `main`** before expecting production deploy—`main` must include `package.json` and the app, not only the workflow file.
+
+In the Azure portal, add application settings for the contact form:
+
+- `RESEND_API_KEY`
+- `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` (optional)
+- `NEXT_PUBLIC_SITE_URL` (your `*.azurestaticapps.net` or custom domain)
+
 ## Logo assets
 
 Optimized AVIF/WebP/JPG sets live in `public/logos/`. Regenerate with `node scripts/optimize-logos.mjs` (reads from Project store `media/logos/`). Paths and dimensions are in `src/config/site.ts`.
