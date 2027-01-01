@@ -59,6 +59,7 @@ export function localBusinessJsonLd() {
       name: "India",
     },
     serviceType: [
+      "Digital marketing",
       "Social media marketing",
       "Content production",
       "Brand creative",

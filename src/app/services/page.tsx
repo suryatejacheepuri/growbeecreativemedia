@@ -9,7 +9,7 @@ import { MotionBox } from "@/components/motion/MotionBox";
 export const metadata: Metadata = buildMetadata({
   title: "Services",
   description:
-    "Twelve creative media service areas from brand strategy through analytics—Growbee Creative Media.",
+    "Twelve digital marketing and creative service areas from brand strategy through analytics—for brands across industries.",
   path: "/services",
 });
 

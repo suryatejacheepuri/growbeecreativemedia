@@ -10,7 +10,7 @@ export const siteConfig = {
   shortName: "Growbee",
   tagline: "Creative media for brands that want to be remembered.",
   description:
-    "Growbee Creative Media partners with hospitality and lifestyle brands on social storytelling, content production, and visual identity across Instagram and beyond.",
+    "Growbee Creative Media is a digital marketing and creative studio for brands across industries—social strategy, content production, photography, reels, and visual identity on Instagram and beyond.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://growbeecreativemedia.com",
   locale: "en_IN",
   brandLogo: {
@@ -204,7 +204,7 @@ export const services: Service[] = [
     title: "Content Creation",
     short: "Posts, carousels, and drops built to perform.",
     description:
-      "Copy, design, and format mix crafted for hospitality audiences who decide with their eyes.",
+      "Copy, design, and format mix crafted for scroll-first audiences—whether you sell experiences, products, or services.",
     deliverables: [
       "Feed and carousel design",
       "Caption development",
@@ -214,9 +214,9 @@ export const services: Service[] = [
   {
     slug: "photography",
     title: "Photography",
-    short: "Food and space, lit like it matters.",
+    short: "Products, people, and places—lit like they matter.",
     description:
-      "On-location shoots for menus, interiors, and team moments—with direction that flatters the plate.",
+      "On-location shoots for products, interiors, team moments, and menu heroes when food is part of your story.",
     deliverables: [
       "Shot lists per visit",
       "Edited selects for social",
@@ -261,10 +261,10 @@ export const services: Service[] = [
   },
   {
     slug: "hospitality-marketing",
-    title: "Hospitality Marketing",
-    short: "Built for hotels, cafes, and kitchens.",
+    title: "Restaurant and Hospitality Marketing",
+    short: "Restaurants, hotels, cafes, and venues.",
     description:
-      "Rhythms that match service hours, festivals, and menu cycles—especially for Andhra and coastal food brands.",
+      "Campaign rhythms that match service hours, festivals, and menu cycles—for dining and hospitality brands, including regional food identities.",
     deliverables: [
       "Menu and offer campaigns",
       "Festival content kits",
@@ -276,7 +276,7 @@ export const services: Service[] = [
     title: "Campaign Production",
     short: "Launches with a single visual idea.",
     description:
-      "From key visual to rollout assets when you open a branch, launch a dish, or refresh the brand.",
+      "From key visual to rollout assets when you open a location, launch a product or offer, or refresh the brand.",
     deliverables: [
       "Campaign key visual",
       "Asset suite across formats",

@@ -13,7 +13,7 @@ const featuredClients = clients.filter((c) => c.featured);
 const processSteps = [
   {
     title: "Discover",
-    body: "We learn your menu rhythm, audience, and channels—no fabricated backstory, just what matters for the feed.",
+    body: "We learn your brand rhythm, audience, and channels—no fabricated backstory, just what matters for the feed.",
   },
   {
     title: "Design the system",
@@ -54,8 +54,8 @@ export function HomeSections() {
               Creative media studio
             </SectionEyebrow>
             <h1 className="font-display text-balance mt-6 text-4xl font-extrabold leading-[1.02] tracking-tight text-[#faf8f4] sm:text-5xl lg:text-[3.35rem]">
-              Social storytelling for hospitality brands that{" "}
-              <span className="text-amber-400">live on Instagram.</span>
+              Digital marketing and creative storytelling for brands that{" "}
+              <span className="text-amber-400">live on social.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone-300">
               {siteConfig.description}
@@ -69,7 +69,7 @@ export function HomeSections() {
               </Link>
             </div>
             <p className="mt-8 text-sm text-stone-400">
-              Andhra military hotels · seafood · city lifestyle —{" "}
+              Hospitality, lifestyle, retail, services & more — portfolio includes{" "}
               <a
                 href={siteConfig.contacts.instagram}
                 className="font-semibold text-amber-300 hover:text-amber-200"
@@ -237,10 +237,11 @@ export function HomeSections() {
               A creative partner—not a generic template shop.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-stone-700">
-              We focus on brands where the visual cue is the menu: military
-              hotels, seafood rooms, and city personalities that rely on
-              Instagram to fill tables. We do not publish team counts, founding
-              dates, or client quotes unless you provide them.
+              We partner with businesses across segments that need a consistent,
+              scroll-stopping social presence—not a one-size template. Our case
+              studies include military hotels, seafood dining, and city
+              personalities; we do not publish team counts, founding dates, or
+              client quotes unless you provide them.
             </p>
             <Link
               href="/about"
@@ -278,7 +279,7 @@ export function HomeSections() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-16 sm:flex-row sm:items-center sm:px-6 sm:py-20">
           <div>
             <h2 className="font-display text-3xl font-bold text-stone-900 sm:text-4xl">
-              Ready when your kitchen is.
+              Ready when you are.
             </h2>
             <p className="mt-3 max-w-md text-lg text-stone-700">
               Tell us about your brand and timeline. We respond via email or

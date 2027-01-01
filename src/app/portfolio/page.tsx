@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
   description:
-    "Growbee Creative Media portfolio—hospitality and lifestyle brands on Instagram.",
+    "Growbee Creative Media portfolio—case studies across dining, lifestyle, and more on Instagram.",
   path: "/portfolio",
 });
 
@@ -34,7 +34,7 @@ export default function PortfolioIndexPage() {
       <PageHero
         eyebrow="Portfolio"
         title="Case studies with their own visual world."
-        description="Each collaboration gets art direction that matches the brand—not a one-size template. Tap through to Instagram for live posts."
+        description="Each collaboration gets art direction that matches the brand—not a one-size template. Dining and hospitality are part of our work, alongside other segments; tap through to Instagram for live posts."
       />
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <ul className="grid gap-10 sm:grid-cols-2">

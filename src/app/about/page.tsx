@@ -8,14 +8,14 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "About",
   description:
-    "How Growbee Creative Media works with hospitality and lifestyle brands—honest scope, no invented history.",
+    "How Growbee Creative Media partners with brands across industries on digital marketing and creative—honest scope, no invented history.",
   path: "/about",
 });
 
 const principles = [
   {
-    title: "Food first",
-    body: "We plan shots around menus, service hours, and the appetite cues that fill tables.",
+    title: "Visual-first",
+    body: "We plan creative around what your audience sees first—offers, products, spaces, and the moments that move them to act.",
   },
   {
     title: "Honest scope",
@@ -32,18 +32,19 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="Creative media with a food-first lens."
-        description={`${siteConfig.name} helps hospitality and lifestyle brands show up consistently on Instagram—with photography, reels, design, and planning shaped for audiences who decide with their eyes.`}
+        title="Creative media for brands across industries."
+        description={`${siteConfig.name} helps businesses show up consistently on social—with strategy, photography, reels, design, and publishing shaped for how people actually scroll.`}
       />
 
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-6 text-lg leading-relaxed text-stone-700">
             <p>
-              Our work spans military hotels, seafood dining, and regional
-              lifestyle personalities. We publish only what we can stand behind:
-              real collaborations, clear deliverables, and visuals you can
-              recognize in the feed.
+              We work with brands in hospitality, retail, services, lifestyle,
+              and other segments. Published portfolio pieces include military
+              hotels, seafood dining, and regional personalities—we share only
+              what we can stand behind: real collaborations, clear deliverables,
+              and visuals you can recognize in the feed.
             </p>
             <p>
               When you are ready to share approved quotes or metrics, we can add
