@@ -251,13 +251,8 @@ export function HomeSections() {
             <SectionEyebrow>Process</SectionEyebrow>
             <ol className="mt-6 space-y-8">
               {processSteps.map((step, i) => (
-<<<<<<< HEAD
-                <li key={step.title} className="flex gap-4">
-                  <span className="font-display text-2xl font-bold text-amber-800">
-=======
                 <li key={step.title} className="flex gap-5">
-                  <span className="font-display text-3xl font-bold text-amber-500">
->>>>>>> 2baee74 (feat: elevate visual design to agency-grade experience)
+                  <span className="font-display text-3xl font-bold text-amber-800">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
