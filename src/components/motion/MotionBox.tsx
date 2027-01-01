@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type MotionBoxProps = {
@@ -19,7 +19,7 @@ export function MotionBox({
   id,
 }: MotionBoxProps) {
   const reduce = useReducedMotion();
-  const MotionComponent = as === "li" ? motion.li : motion.div;
+  const MotionComponent = as === "li" ? m.li : m.div;
 
   if (reduce) {
     if (as === "li") {
@@ -37,19 +37,21 @@ export function MotionBox({
   }
 
   return (
-    <MotionComponent
-      id={id}
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: 0.55,
-        ease: [0.22, 1, 0.36, 1],
-        delay,
-      }}
-    >
-      {children}
-    </MotionComponent>
+    <LazyMotion features={domAnimation} strict={false}>
+      <MotionComponent
+        id={id}
+        className={className}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{
+          duration: 0.55,
+          ease: [0.22, 1, 0.36, 1],
+          delay,
+        }}
+      >
+        {children}
+      </MotionComponent>
+    </LazyMotion>
   );
 }

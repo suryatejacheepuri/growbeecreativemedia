@@ -46,7 +46,6 @@ export function HeroStage() {
         <BrandLogo
           {...siteConfig.brandLogo}
           className="h-12 w-auto max-w-[3rem] object-contain"
-          priority
         />
       </div>
     </div>

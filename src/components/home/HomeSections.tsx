@@ -4,9 +4,8 @@ import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { ClientInstagramStrip } from "@/components/ClientInstagramStrip";
 import { ClientMarquee } from "@/components/visual/ClientMarquee";
 import { FeedGridMock } from "@/components/visual/FeedGridMock";
-import { HeroStage } from "@/components/visual/HeroStage";
+import { HeroStageLazy } from "@/components/visual/HeroStageLazy";
 import { clients, services, siteConfig } from "@/config/site";
-import { MotionBox } from "@/components/motion/MotionBox";
 
 const featuredClients = clients.filter((c) => c.featured);
 
@@ -49,7 +48,7 @@ export function HomeSections() {
     <>
       <section className="hero-dark grain relative min-h-[88vh] overflow-hidden border-b border-stone-800">
         <div className="mx-auto grid max-w-6xl gap-14 px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-2 lg:items-center lg:gap-8 lg:pt-20">
-          <MotionBox>
+          <div>
             <SectionEyebrow className="text-amber-400/90">
               Creative media studio
             </SectionEyebrow>
@@ -79,10 +78,10 @@ export function HomeSections() {
                 @growbee_creativemedia
               </a>
             </p>
-          </MotionBox>
-          <MotionBox delay={0.08} className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <HeroStage />
-          </MotionBox>
+          </div>
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <HeroStageLazy />
+          </div>
         </div>
       </section>
 
@@ -142,7 +141,11 @@ export function HomeSections() {
         </div>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
-            <MotionBox key={service.slug} as="li" delay={i * 0.02} className="h-full">
+            <li
+              key={service.slug}
+              className="reveal-on-scroll h-full"
+              style={{ animationDelay: `${i * 0.04}s` }}
+            >
               <article className="service-card">
                 <p className="text-xs font-bold text-amber-800">
                   {String(i + 1).padStart(2, "0")}
@@ -154,7 +157,7 @@ export function HomeSections() {
                   {service.short}
                 </p>
               </article>
-            </MotionBox>
+            </li>
           ))}
         </ul>
       </section>

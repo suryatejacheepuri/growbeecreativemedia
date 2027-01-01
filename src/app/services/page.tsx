@@ -4,7 +4,6 @@ import { PageHero } from "@/components/PageHero";
 import { ServicesJumpNav } from "@/components/services/ServicesJumpNav";
 import { services } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
-import { MotionBox } from "@/components/motion/MotionBox";
 
 export const metadata: Metadata = buildMetadata({
   title: "Services",
@@ -30,12 +29,11 @@ export default function ServicesPage() {
         <ServicesJumpNav />
         <ul className="space-y-8">
           {services.map((service, i) => (
-            <MotionBox
+            <li
               key={service.slug}
-              as="li"
-              delay={i * 0.02}
               id={service.slug}
-              className="scroll-mt-28 rounded-3xl border border-stone-200 bg-gradient-to-br from-white to-[#faf8f4] p-6 shadow-sm sm:p-8"
+              className="reveal-on-scroll scroll-mt-28 rounded-3xl border border-stone-200 bg-gradient-to-br from-white to-[#faf8f4] p-6 shadow-sm sm:p-8"
+              style={{ animationDelay: `${i * 0.03}s` }}
             >
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <h2 className="font-display text-2xl font-bold text-stone-900">
@@ -62,7 +60,7 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-            </MotionBox>
+            </li>
           ))}
         </ul>
       </div>
