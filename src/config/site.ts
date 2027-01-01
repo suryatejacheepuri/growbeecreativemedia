@@ -1,0 +1,314 @@
+export const siteConfig = {
+  name: "Growbee Creative Media",
+  shortName: "Growbee",
+  tagline: "Creative media for brands that want to be remembered.",
+  description:
+    "Growbee Creative Media partners with hospitality and lifestyle brands on social storytelling, content production, and visual identity across Instagram and beyond.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://growbeecreativemedia.com",
+  locale: "en_IN",
+  contacts: {
+    phone: "+917396933746",
+    phoneDisplay: "+91 73969 33746",
+    whatsapp: "https://wa.me/917396933746",
+    email: "growbeecreativemedias@gmail.com",
+    instagram: "https://www.instagram.com/growbee_creativemedia/",
+  },
+} as const;
+
+export type ClientSlug =
+  | "rayudu-gari-military-hotel"
+  | "zeeshan-rajahmundry"
+  | "fisherman-catch"
+  | "andhra-military-hotel";
+
+export type PortfolioClient = {
+  slug: ClientSlug;
+  name: string;
+  category: string;
+  instagram: string;
+  logo: string;
+  featured: boolean;
+  relationshipNote?: string;
+  theme: {
+    background: string;
+    foreground: string;
+    accent: string;
+    fontDisplay: string;
+  };
+  summary: string;
+  focus: string[];
+};
+
+export const clients: PortfolioClient[] = [
+  {
+    slug: "rayudu-gari-military-hotel",
+    name: "Rayudu Gari Military Hotel",
+    category: "Military hotel · Andhra cuisine",
+    instagram: "https://www.instagram.com/rayudugari_militaryhotel/",
+    logo: "/logos/rayudu.svg",
+    featured: true,
+    theme: {
+      background: "#1c1a14",
+      foreground: "#f2ead8",
+      accent: "#8b7355",
+      fontDisplay: "var(--font-syne)",
+    },
+    summary:
+      "Bold, appetite-led visuals for a military hotel known for hearty Andhra plates and late-night crowds.",
+    focus: [
+      "Food-forward photography direction",
+      "Instagram feed rhythm for daily specials",
+      "Reels that capture kitchen energy and portion pride",
+    ],
+  },
+  {
+    slug: "zeeshan-rajahmundry",
+    name: "Zeeshan Rajahmundry",
+    category: "Lifestyle · Rajahmundry",
+    instagram: "https://www.instagram.com/zeeshan.rajahmundry/",
+    logo: "/logos/zeeshan.svg",
+    featured: true,
+    theme: {
+      background: "#0f1419",
+      foreground: "#e8f0f7",
+      accent: "#4a9fd4",
+      fontDisplay: "var(--font-syne)",
+    },
+    summary:
+      "Clean, city-paced content for a Rajahmundry presence—polished frames without losing local texture.",
+    focus: [
+      "Portrait and lifestyle sequencing",
+      "Consistent color grade across posts",
+      "Story-first formats for timely updates",
+    ],
+  },
+  {
+    slug: "fisherman-catch",
+    name: "Fisherman Catch",
+    category: "Seafood · Coastal dining",
+    instagram: "https://www.instagram.com/fishermencatchofficial/",
+    logo: "/logos/fisherman-catch.svg",
+    featured: true,
+    theme: {
+      background: "#061018",
+      foreground: "#dff4ff",
+      accent: "#2ec4b6",
+      fontDisplay: "var(--font-syne)",
+    },
+    summary:
+      "Ocean-deep palettes and glinting highlights for a seafood brand where freshness is the headline.",
+    focus: [
+      "Macro detail on catch and platters",
+      "Coastal motion in short-form video",
+      "Menu launches with strong typographic hooks",
+    ],
+  },
+  {
+    slug: "andhra-military-hotel",
+    name: "Andhra Military Hotel",
+    category: "Military hotel · Regional",
+    instagram: "https://www.instagram.com/andhramilitaryhotel1/",
+    logo: "/logos/andhra-military.svg",
+    featured: false,
+    relationshipNote:
+      "Portfolio entry reflects confirmed Growbee collaboration only; we do not publish performance claims or testimonials unless supplied by the client.",
+    theme: {
+      background: "#1a100c",
+      foreground: "#ffe8d6",
+      accent: "#e85d04",
+      fontDisplay: "var(--font-syne)",
+    },
+    summary:
+      "Warm spice tones and hand-painted textures for another military hotel identity in the Andhra tradition.",
+    focus: [
+      "Heritage cues without cliché",
+      "Plate compositions for thali and biryani heroes",
+      "Collaboration aligned to the brand's existing voice",
+    ],
+  },
+];
+
+export type ServiceSlug =
+  | "brand-strategy"
+  | "visual-identity"
+  | "social-media-management"
+  | "content-creation"
+  | "photography"
+  | "videography-reels"
+  | "paid-social"
+  | "community-management"
+  | "hospitality-marketing"
+  | "campaign-production"
+  | "creative-direction"
+  | "analytics-reporting";
+
+export type Service = {
+  slug: ServiceSlug;
+  title: string;
+  short: string;
+  description: string;
+  deliverables: string[];
+};
+
+export const services: Service[] = [
+  {
+    slug: "brand-strategy",
+    title: "Brand Strategy",
+    short: "Clarify who you are before the camera rolls.",
+    description:
+      "We align positioning, audience, and tone so every post feels intentional—not random uploads.",
+    deliverables: [
+      "Positioning workshop",
+      "Tone and messaging guides",
+      "Content pillar map",
+    ],
+  },
+  {
+    slug: "visual-identity",
+    title: "Visual Identity",
+    short: "A look that reads in one scroll.",
+    description:
+      "Color, type, and layout systems tuned for Instagram grids, stories, and campaign bursts.",
+    deliverables: [
+      "Palette and type pairing",
+      "Grid and story templates",
+      "Asset usage rules",
+    ],
+  },
+  {
+    slug: "social-media-management",
+    title: "Social Media Management",
+    short: "Consistent presence, handled end to end.",
+    description:
+      "Planning, publishing, and platform hygiene so your channels stay active and on-brand.",
+    deliverables: [
+      "Editorial calendar",
+      "Scheduling and publishing",
+      "Profile and highlight upkeep",
+    ],
+  },
+  {
+    slug: "content-creation",
+    title: "Content Creation",
+    short: "Posts, carousels, and drops built to perform.",
+    description:
+      "Copy, design, and format mix crafted for hospitality audiences who decide with their eyes.",
+    deliverables: [
+      "Feed and carousel design",
+      "Caption development",
+      "Story sequences",
+    ],
+  },
+  {
+    slug: "photography",
+    title: "Photography",
+    short: "Food and space, lit like it matters.",
+    description:
+      "On-location shoots for menus, interiors, and team moments—with direction that flatters the plate.",
+    deliverables: [
+      "Shot lists per visit",
+      "Edited selects for social",
+      "Library organization",
+    ],
+  },
+  {
+    slug: "videography-reels",
+    title: "Videography & Reels",
+    short: "Motion that feels native to the feed.",
+    description:
+      "Short-form vertical video with pacing, sound, and hooks suited to Reels and short video surfaces.",
+    deliverables: [
+      "Reel concepts and scripts",
+      "On-site capture",
+      "Edit, grade, and delivery",
+    ],
+  },
+  {
+    slug: "paid-social",
+    title: "Paid Social",
+    short: "Boost what already works.",
+    description:
+      "Creative built for ads—paired with careful audience and placement thinking when you choose to run paid.",
+    deliverables: [
+      "Ad creative variants",
+      "Campaign structure recommendations",
+      "Handoff for your ad account team",
+    ],
+  },
+  {
+    slug: "community-management",
+    title: "Community Management",
+    short: "Replies that sound human.",
+    description:
+      "Inbox and comment workflows that respect brand voice and local language nuance.",
+    deliverables: [
+      "Response templates",
+      "Escalation paths",
+      "Weekly conversation summaries",
+    ],
+  },
+  {
+    slug: "hospitality-marketing",
+    title: "Hospitality Marketing",
+    short: "Built for hotels, cafes, and kitchens.",
+    description:
+      "Rhythms that match service hours, festivals, and menu cycles—especially for Andhra and coastal food brands.",
+    deliverables: [
+      "Menu and offer campaigns",
+      "Festival content kits",
+      "Venue storytelling arcs",
+    ],
+  },
+  {
+    slug: "campaign-production",
+    title: "Campaign Production",
+    short: "Launches with a single visual idea.",
+    description:
+      "From key visual to rollout assets when you open a branch, launch a dish, or refresh the brand.",
+    deliverables: [
+      "Campaign key visual",
+      "Asset suite across formats",
+      "Launch-week publishing plan",
+    ],
+  },
+  {
+    slug: "creative-direction",
+    title: "Creative Direction",
+    short: "One eye on the whole feed.",
+    description:
+      "Art direction on set and in post so photographers, editors, and designers move in sync.",
+    deliverables: [
+      "Mood boards and references",
+      "On-set direction",
+      "QC before publish",
+    ],
+  },
+  {
+    slug: "analytics-reporting",
+    title: "Analytics & Reporting",
+    short: "Learn without vanity numbers.",
+    description:
+      "Readable snapshots of what's working—content types, timing, and themes—without invented benchmarks.",
+    deliverables: [
+      "Monthly insight decks",
+      "Top content review",
+      "Recommendations for next cycle",
+    ],
+  },
+];
+
+export const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/contact", label: "Start a project" },
+] as const;
+
+export function getClient(slug: string): PortfolioClient | undefined {
+  return clients.find((c) => c.slug === slug);
+}
+
+export function getService(slug: string): Service | undefined {
+  return services.find((s) => s.slug === slug);
+}
