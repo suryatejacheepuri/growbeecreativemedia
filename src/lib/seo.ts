@@ -41,7 +41,6 @@ export function buildMetadata({
       images: [image],
     },
     robots: { index: true, follow: true },
-    themeColor: "#0c0a09",
   };
 }
 
