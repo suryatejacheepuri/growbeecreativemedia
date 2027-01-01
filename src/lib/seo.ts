@@ -12,7 +12,7 @@ export function buildMetadata({
   title,
   description,
   path = "",
-  image = "/og-default.jpg",
+  image = "/opengraph-image",
 }: PageMeta): Metadata {
   const url = `${siteConfig.url}${path}`;
   const fullTitle =

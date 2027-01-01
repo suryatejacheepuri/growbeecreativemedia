@@ -43,9 +43,17 @@ export function ProjectForm() {
 
       if (!res.ok) {
         setState("error");
+        const fieldErrors = json.fieldErrors ?? {};
+        const hasFieldErrors = Object.keys(fieldErrors).length > 0;
         setErrors({
-          form: json.error ?? "Could not send your message. Try WhatsApp or email.",
-          ...json.fieldErrors,
+          ...fieldErrors,
+          ...(hasFieldErrors
+            ? {}
+            : {
+                form:
+                  json.error ??
+                  "Could not send your message. Try WhatsApp or email.",
+              }),
         });
         return;
       }

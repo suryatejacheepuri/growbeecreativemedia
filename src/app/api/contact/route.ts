@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Contact form delivery is not configured. Set RESEND_API_KEY (and optional CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL) on the server, or reach us via WhatsApp / email.",
+          "We could not send your message right now. Please reach us on WhatsApp or email and we will respond shortly.",
       },
       { status: 503 },
     );

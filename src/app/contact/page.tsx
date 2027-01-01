@@ -18,7 +18,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Start a project"
-        description="Share a short brief. The form hits a real server endpoint—if email is not configured yet, you will see an error, not a fake success."
+        description="Share a short brief and we will get back to you. If the form cannot send, use WhatsApp or email below—we never show a success message unless your note was actually delivered."
       />
 
       <div className="mx-auto grid min-w-0 max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
