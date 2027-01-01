@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
-import { SectionEyebrow } from "@/components/SectionEyebrow";
+import { PageHero } from "@/components/PageHero";
 import { FeedGridMock } from "@/components/visual/FeedGridMock";
 import { clients } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
@@ -30,19 +30,14 @@ function gridCells(client: (typeof clients)[number]) {
 
 export default function PortfolioIndexPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <header className="max-w-2xl">
-        <SectionEyebrow>Portfolio</SectionEyebrow>
-        <h1 className="font-display text-balance mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
-          Case studies with their own visual world.
-        </h1>
-        <p className="mt-5 text-lg text-stone-700">
-          Each collaboration gets art direction that matches the brand—not a
-          one-size template. Tap through to Instagram for live posts.
-        </p>
-      </header>
-
-      <ul className="mt-14 grid gap-10 sm:grid-cols-2">
+    <>
+      <PageHero
+        eyebrow="Portfolio"
+        title="Case studies with their own visual world."
+        description="Each collaboration gets art direction that matches the brand—not a one-size template. Tap through to Instagram for live posts."
+      />
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <ul className="grid gap-10 sm:grid-cols-2">
         {clients.map((client) => (
           <li key={client.slug}>
             <Link
@@ -90,7 +85,8 @@ export default function PortfolioIndexPage() {
           </li>
         ))}
       </ul>
-    </div>
+      </div>
+    </>
   );
 }
 

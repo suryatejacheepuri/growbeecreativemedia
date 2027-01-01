@@ -1,14 +1,21 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { navLinks, siteConfig } from "@/config/site";
-export function SiteFooter() {
 
+export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-stone-200 bg-stone-900 text-stone-300">
+    <footer className="mt-auto border-t-4 border-amber-500 bg-stone-900 text-stone-300">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <p className="font-display text-xl font-semibold text-[#faf8f4]">
-            {siteConfig.name}
-          </p>
+          <div className="flex items-center gap-3">
+            <BrandLogo
+              {...siteConfig.brandLogo}
+              className="h-11 w-auto max-w-[3rem] object-contain"
+            />
+            <p className="font-display text-xl font-semibold text-[#faf8f4]">
+              {siteConfig.shortName}
+            </p>
+          </div>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-400">
             {siteConfig.description}
           </p>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
 import { ProjectForm } from "@/components/contact/ProjectForm";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
@@ -12,54 +14,70 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.1fr]">
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-800">
-          Contact
-        </p>
-        <h1 className="font-display mt-3 text-4xl font-bold tracking-tight">
-          Start a project
-        </h1>
-        <p className="mt-4 leading-relaxed text-stone-600">
-          Share a short brief and we will respond by email. The form uses a real
-          server endpoint—if email delivery is not configured yet, you will see
-          an error (not a fake success) and can reach us directly below.
-        </p>
-        <ul className="mt-8 space-y-3 text-sm text-stone-800">
-          <li>
-            <span className="font-semibold">Phone / WhatsApp:</span>{" "}
-            <a
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Start a project"
+        description="Share a short brief. The form hits a real server endpoint—if email is not configured yet, you will see an error, not a fake success."
+      />
+
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+        <aside className="rounded-3xl bg-stone-950 p-8 text-stone-200 lg:p-10">
+          <p className="font-display text-xl font-semibold text-[#faf8f4]">
+            Direct lines
+          </p>
+          <ul className="mt-8 space-y-6">
+            <li>
+              <p className="text-xs font-bold uppercase tracking-widest text-stone-500">
+                Phone / WhatsApp
+              </p>
+              <a
+                href={siteConfig.contacts.whatsapp}
+                className="mt-1 block text-lg font-semibold text-amber-300 hover:text-amber-200"
+              >
+                {siteConfig.contacts.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <p className="text-xs font-bold uppercase tracking-widest text-stone-500">
+                Email
+              </p>
+              <a
+                href={`mailto:${siteConfig.contacts.email}`}
+                className="mt-1 block text-lg font-semibold text-amber-300 hover:text-amber-200"
+              >
+                {siteConfig.contacts.email}
+              </a>
+            </li>
+            <li>
+              <p className="text-xs font-bold uppercase tracking-widest text-stone-500">
+                Instagram
+              </p>
+              <a
+                href={siteConfig.contacts.instagram}
+                className="mt-1 block text-lg font-semibold text-amber-300 hover:text-amber-200"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                @growbee_creativemedia
+              </a>
+            </li>
+          </ul>
+          <p className="mt-10 text-sm leading-relaxed text-stone-400">
+            Prefer not to wait?{" "}
+            <Link
               href={siteConfig.contacts.whatsapp}
-              className="text-amber-800 hover:underline"
+              className="font-semibold text-amber-300 underline underline-offset-4"
             >
-              {siteConfig.contacts.phoneDisplay}
-            </a>
-          </li>
-          <li>
-            <span className="font-semibold">Email:</span>{" "}
-            <a
-              href={`mailto:${siteConfig.contacts.email}`}
-              className="text-amber-800 hover:underline"
-            >
-              {siteConfig.contacts.email}
-            </a>
-          </li>
-          <li>
-            <span className="font-semibold">Instagram:</span>{" "}
-            <a
-              href={siteConfig.contacts.instagram}
-              className="text-amber-800 hover:underline"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              @growbee_creativemedia
-            </a>
-          </li>
-        </ul>
+              Message on WhatsApp
+            </Link>
+            .
+          </p>
+        </aside>
+        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-xl shadow-stone-900/5 sm:p-10">
+          <ProjectForm />
+        </div>
       </div>
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <ProjectForm />
-      </div>
-    </div>
+    </>
   );
 }

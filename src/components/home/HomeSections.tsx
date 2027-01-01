@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
+import { ClientInstagramStrip } from "@/components/ClientInstagramStrip";
 import { ClientMarquee } from "@/components/visual/ClientMarquee";
 import { FeedGridMock } from "@/components/visual/FeedGridMock";
 import { HeroStage } from "@/components/visual/HeroStage";
@@ -52,8 +53,9 @@ export function HomeSections() {
             <SectionEyebrow className="text-amber-400/90">
               Creative media studio
             </SectionEyebrow>
-            <h1 className="font-display hero-headline text-balance mt-6 text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl lg:text-[3.35rem]">
-              Social storytelling for hospitality brands that live on Instagram.
+            <h1 className="font-display text-balance mt-6 text-4xl font-extrabold leading-[1.02] tracking-tight text-[#faf8f4] sm:text-5xl lg:text-[3.35rem]">
+              Social storytelling for hospitality brands that{" "}
+              <span className="text-amber-400">live on Instagram.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone-300">
               {siteConfig.description}
@@ -269,6 +271,8 @@ export function HomeSections() {
           </div>
         </div>
       </section>
+
+      <ClientInstagramStrip />
 
       <section className="border-t border-stone-200 bg-gradient-to-br from-amber-100 via-[#faf8f4] to-stone-100">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-16 sm:flex-row sm:items-center sm:px-6 sm:py-20">
