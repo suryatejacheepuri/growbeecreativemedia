@@ -59,7 +59,12 @@ export default function ServicesPage() {
                   <li key={d}>{d}</li>
                 ))}
               </ul>
+<<<<<<< HEAD
           </MotionBox>
+=======
+            </MotionBox>
+          </li>
+>>>>>>> 2baee74 (feat: elevate visual design to agency-grade experience)
         ))}
       </ul>
     </div>

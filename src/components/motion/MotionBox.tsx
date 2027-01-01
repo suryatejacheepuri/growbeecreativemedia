@@ -19,7 +19,7 @@ export function MotionBox({
   id,
 }: MotionBoxProps) {
   const reduce = useReducedMotion();
-  const Component = as === "li" ? motion.li : motion.div;
+  const MotionComponent = as === "li" ? motion.li : motion.div;
 
   if (reduce) {
     if (as === "li") {
@@ -37,7 +37,7 @@ export function MotionBox({
   }
 
   return (
-    <Component
+    <MotionComponent
       id={id}
       className={className}
       initial={{ opacity: 0, y: 24 }}
@@ -50,6 +50,6 @@ export function MotionBox({
       }}
     >
       {children}
-    </Component>
+    </MotionComponent>
   );
 }
